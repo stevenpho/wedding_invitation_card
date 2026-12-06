@@ -152,6 +152,7 @@ body:not(.revealed) .hero .in > *{opacity:0}
 .chip svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6}
 .art{display:block; margin-inline:auto}
 .castle{width:min(74%,320px); margin-bottom:26px}
+.castle{margin:26px auto 14px}.vtime{margin:4px 0 0; font:500 24px/1.3 var(--disp); letter-spacing:.06em; color:var(--blue)}.venue2{margin-top:48px}
 
 .cd-sec{min-height:min(118vw,560px); padding-block:0; background:var(--paper)}
 .cd-sec .arch{position:absolute; left:50%; top:0; width:min(120%,580px); max-width:none; transform:translateX(-50%); pointer-events:none}
@@ -164,9 +165,9 @@ body:not(.revealed) .hero .in > *{opacity:0}
 .fountain{width:min(92%,400px); margin-bottom:20px}
 
 .flow{list-style:none; margin:28px 0 0; padding:0; text-align:left; display:grid; gap:0}
-.flow li{display:grid; grid-template-columns:76px 1fr; gap:14px; padding:13px 0; border-top:1px solid var(--line); align-items:baseline}
+.flow li{display:grid; grid-template-columns:118px 1fr; gap:14px; padding:13px 0; border-top:1px solid var(--line); align-items:baseline}
 .flow li:last-child{border-bottom:1px solid var(--line)}
-.flow time{font:500 20px/1 var(--disp); color:var(--blue); font-variant-numeric:tabular-nums}
+.flow time{white-space:nowrap; font:500 19px/1 var(--disp); color:var(--blue); font-variant-numeric:tabular-nums}
 .flow span{font:400 15px/1.6 var(--serif); color:#4d3340}
 
 .hotels{display:grid; gap:12px; margin-top:28px; text-align:left}
@@ -217,7 +218,7 @@ body:not(.revealed) .hero .in > *{opacity:0}
 
   <section class="intro" id="intro" role="button" tabindex="0" aria-label="輕觸封蠟，開啟邀請函">
     <div class="pic"><div class="bgblur"></div>
-      <div class="rig" id="rig"><div class="lin"></div><div class="ltr" aria-hidden="true"><b style="top:270px;font-size:46px;letter-spacing:.34em;color:#8a7a68">THE WEDDING OF</b><b style="top:360px;font-size:230px;font-style:italic;font-weight:400;color:#4f6f96;line-height:1">Y&amp;Y</b><b style="top:640px;font-size:60px;letter-spacing:.3em;font-family:var(--serif);color:#6a5a4a">誠摯邀請</b><b style="top:760px;font-size:50px;letter-spacing:.24em;color:#8a7a68">2027.05.22</b></div><div class="sh2"></div><div class="base"></div><svg class="ve" viewBox="0 0 1438 2576" aria-hidden="true"><path d="M0 514L477 1113L715 1375L945 1100L1438 611" fill="none" stroke="#3c5588" stroke-opacity=".28" stroke-width="4"/><path d="M0 511L477 1110L715 1372L945 1097L1438 608" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3.5" stroke-linejoin="miter"/></svg><div class="fl"></div><div class="sl"><i></i></div></div>
+      <div class="rig" id="rig"><div class="lin"></div><div class="ltr" aria-hidden="true"><b style="top:270px;font-size:46px;letter-spacing:.34em;color:#8a7a68">THE WEDDING OF</b><b style="top:400px;font-size:150px;font-weight:500;font-family:var(--serif);letter-spacing:.06em;color:#4f6f96;line-height:1">易晏<i style="font-family:var(--disp);font-style:italic;font-weight:400;font-size:.8em;margin:0 .25em">&amp;</i>巧宴</b><b style="top:640px;font-size:60px;letter-spacing:.3em;font-family:var(--serif);color:#6a5a4a">誠摯邀請</b><b style="top:760px;font-size:50px;letter-spacing:.24em;color:#8a7a68">2027.05.22</b></div><div class="sh2"></div><div class="base"></div><svg class="ve" viewBox="0 0 1438 2576" aria-hidden="true"><path d="M0 514L477 1113L715 1375L945 1100L1438 611" fill="none" stroke="#3c5588" stroke-opacity=".28" stroke-width="4"/><path d="M0 511L477 1110L715 1372L945 1097L1438 608" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3.5" stroke-linejoin="miter"/></svg><div class="fl"></div><div class="sl"><i></i></div></div>
     </div>
     <div class="hint" aria-hidden="true"><i></i></div>
     <div class="ld" id="ld" aria-hidden="true"><span id="ldt">載入中 0%</span><i><b id="ldb"></b></i></div>
@@ -238,27 +239,16 @@ body:not(.revealed) .hero .in > *{opacity:0}
 
     <section class="sec" id="join">
       <div class="w">
-        <img class="art castle" src="images/church.webp" alt="水彩繪製的山林禮拜堂" width="600" height="996" loading="lazy">
         <h2 class="i" data-k="joinT">誠摯邀請您<br>一同見證我們的婚禮</h2>
         <p class="sub" data-k="joinP">我們滿心歡喜，期待與您共度這特別的一天。</p>
-        <p class="kicker" data-k="tlT">時間與地點</p>
-        <p class="small" data-k="tlV">基立溪莊營地 山林禮拜堂</p>
-        <p class="time" data-k="tlTime">傍晚六時整</p>
-        <a class="chip" id="mapBtn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E5%B4%99%E6%95%99%E6%9C%83%E5%9F%BA%E7%AB%8B%E6%BA%AA%E8%8E%8A%E7%87%9F%E5%9C%B0%20%E5%B1%B1%E6%9E%97%E7%A6%AE%E6%8B%9C%E5%A0%82" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11C3 7.5 2.2 6.4 2.2 4.6a3.8 3.8 0 0 1 7.6 0C9.8 6.4 9 7.5 6 11z"/><circle cx="6" cy="4.6" r="1.3"/></svg><span data-k="map">在地圖中開啟</span></a>
-      </div>
-    </section>
-
-    <section class="sec cd-sec" id="count">
-      <img class="arch" src="images/arch.webp" alt="" width="900" height="878" loading="lazy">
-      <div class="w">
-        <h2 data-k="cdT">倒數計時</h2>
-        <p class="sub" data-k="cdS">距離二〇二七年五月二十二日</p>
-        <div class="cd" role="timer" aria-label="婚禮倒數">
-          <div><b id="cdD">--</b><span data-k="d">天</span></div>
-          <div><b id="cdH">--</b><span data-k="h">時</span></div>
-          <div><b id="cdM">--</b><span data-k="m">分</span></div>
-          <div><b id="cdS2">--</b><span data-k="s">秒</span></div>
-        </div>
+        <img class="art castle" src="images/church.webp" alt="水彩繪製的山林禮拜堂" width="600" height="996" loading="lazy">
+        <p class="vtime" data-k="v1Time">13:30 進場</p>
+        <p class="small" data-k="v1">基立溪莊營地<br>山林禮拜堂</p>
+        <a class="chip" id="mapBtn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E5%B4%99%E6%95%99%E6%9C%83%E5%9F%BA%E7%AB%8B%E6%BA%AA%E8%8E%8A%E7%87%9F%E5%9C%B0%20%E5%B1%B1%E6%9E%97%E7%A6%AE%E6%8B%9C%E5%A0%82" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11C3 7.5 2.2 6.4 2.2 4.6a3.8 3.8 0 0 1 7.6 0C9.8 6.4 9 7.5 6 11z"/><circle cx="6" cy="4.6" r="1.3"/></svg><span data-k="map">在地圖中開啟</span></a>
+        <img class="art castle venue2" src="images/hotel.webp" alt="水彩繪製的茹曦酒店" width="600" height="886" loading="lazy">
+        <p class="vtime" data-k="v2Time">18:30 晚宴</p>
+        <p class="small" data-k="v2">茹曦酒店</p>
+        <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8C%B9%E6%9B%A6%E9%85%92%E5%BA%97%20ILLUME%20TAIPEI" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11C3 7.5 2.2 6.4 2.2 4.6a3.8 3.8 0 0 1 7.6 0C9.8 6.4 9 7.5 6 11z"/><circle cx="6" cy="4.6" r="1.3"/></svg><span data-k="map">在地圖中開啟</span></a>
       </div>
     </section>
 
@@ -266,13 +256,15 @@ body:not(.revealed) .hero .in > *{opacity:0}
       <div class="w">
         <img class="art cake" src="images/cake.webp" alt="" width="640" height="969" loading="lazy">
         <h2 data-k="pgT">當日流程</h2>
-        <p class="sub" data-k="pgS">以下時間為範例，請替換成實際安排。</p>
+        <p class="sub" data-k="pgS">出發交通車詳見喜帖</p>
         <ol class="flow">
-          <li><time>17:30</time><span data-k="f1">迎賓與入座</span></li>
-          <li><time>18:00</time><span data-k="f2">婚禮儀式</span></li>
-          <li><time>19:00</time><span data-k="f3">晚宴</span></li>
-          <li><time>20:30</time><span data-k="f4">切蛋糕與致詞</span></li>
-          <li><time>21:30</time><span data-k="f5">舞會</span></li>
+          <li><time>13:30–14:00</time><span data-k="f1">進場</span></li>
+          <li><time>14:00–15:30</time><span data-k="f2">證婚儀式</span></li>
+          <li><time>15:40–16:40</time><span data-k="f3">點心時間</span></li>
+          <li><time>16:45</time><span data-k="f4">交通車發車</span></li>
+          <li><time>18:00–18:30</time><span data-k="f5">入席</span></li>
+          <li><time>18:30–20:30</time><span data-k="f6">晚宴</span></li>
+          <li><time>21:00</time><span data-k="f7">交通車返家</span></li>
         </ol>
       </div>
     </section>
@@ -322,7 +314,7 @@ body:not(.revealed) .hero .in > *{opacity:0}
         ldt = document.getElementById('ldt'), ldb = document.getElementById('ldb');
     function paint(p) { ldt.textContent = '載入中 ' + p + '%'; ldb.style.width = p + '%'; }
     function show() { if (shown) return; shown = true; paint(100); setTimeout(function () { intro.classList.add('ready'); }, 250); setTimeout(warm, 1500); }
-    function warm() { ['images/arch.webp', 'images/church.webp', 'images/cake.webp', 'images/seal-yy.webp'].forEach(function (src) { new Image().src = src; }); }
+    function warm() { ['images/hotel.webp', 'images/church.webp', 'images/cake.webp', 'images/seal-yy.webp'].forEach(function (src) { new Image().src = src; }); }
     (function ease() {
       if (shown) return;
       var target = Math.round(got / total * 100);
@@ -366,9 +358,8 @@ body:not(.revealed) .hero .in > *{opacity:0}
     tap: 'Tap the seal to open', eyebrow: 'The Wedding Of', date: '22 May 2027',
     venue: 'Jili Creek Lodge Camp<br>Shanlin Mountain Forest Chapel',
     joinT: 'Join Us To Celebrate<br>Our Wedding', joinP: 'We are so excited to celebrate this special day with you.',
-    tlT: 'Time &amp; Location', tlV: 'Jili Creek Lodge Camp · Shanlin Mountain Forest Chapel', tlTime: '6:00 PM', map: 'Open in Google Maps',
-    cdT: 'Countdown', cdS: 'Until 22 May 2027', d: 'Days', h: 'Hours', m: 'Minutes', s: 'Seconds',
-    pgT: 'The Day', pgS: 'Sample times. Replace them with your own schedule.', f1: 'Welcome and seating', f2: 'Ceremony', f3: 'Dinner', f4: 'Cake and toasts', f5: 'Dancing',
+    v1Time: '1:30 PM Arrival', v1: 'Jili Creek Lodge Camp<br>Shanlin Mountain Forest Chapel', v2Time: '6:30 PM Dinner Reception', v2: 'ILLUME TAIPEI', map: 'Open in Google Maps',
+        pgT: 'The Day', pgS: 'For shuttle departure details, please see the printed invitation.', f1: 'Arrival', f2: 'Wedding ceremony', f3: 'Refreshments', f4: 'Shuttle departs', f5: 'Seating', f6: 'Dinner reception', f7: 'Shuttle home',
     rsS: 'We would love to celebrate this day with you.<br>Please tap the button below to RSVP.', rsBtn: "I'm coming", mT: 'Registration is not open yet', mP: 'We will update this page once it opens.<br>Thank you for waiting.', mOk: 'Got it'
   };
   var ZH = {}, lang = 'zh';
@@ -384,16 +375,6 @@ body:not(.revealed) .hero .in > *{opacity:0}
   }
   document.getElementById('langs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setLang(b.getAttribute('data-l')); });
 
-  /* countdown to 6 pm on the wedding day */
-  var target = new Date('2027-05-22T18:00:00').getTime();
-  var cd = { d: document.getElementById('cdD'), h: document.getElementById('cdH'), m: document.getElementById('cdM'), s: document.getElementById('cdS2') };
-  function pad(n) { return n < 10 ? '0' + n : '' + n; }
-  function tick() {
-    var t = Math.max(0, target - Date.now()), s = Math.floor(t / 1000);
-    cd.d.textContent = Math.floor(s / 86400); cd.h.textContent = pad(Math.floor(s % 86400 / 3600));
-    cd.m.textContent = pad(Math.floor(s % 3600 / 60)); cd.s.textContent = pad(s % 60);
-  }
-  tick(); setInterval(tick, 1000);
 
   /* RSVP button: set RSVP_URL to the Google Form link once it exists; until then it shows a "not open yet" notice */
   var RSVP_URL = '';
