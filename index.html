@@ -137,6 +137,7 @@ img{display:block; max-width:100%; height:auto}
 .names{margin:14px 0 0; font:600 min(14vw,66px)/.98 var(--disp); color:#2f4f7b; letter-spacing:.01em; text-shadow:0 0 18px #fff,0 0 8px rgba(255,255,255,.9),0 0 3px #fff}
 .names i{display:block; margin:4px 0; font-size:.34em; font-style:normal; font-weight:400; color:#6d5b68}
 .when{margin:18px 0 0; font:700 15px/1.4 var(--disp); letter-spacing:.3em; text-indent:.3em; text-transform:uppercase; color:#2c2236; text-shadow:0 0 10px #fff,0 0 18px #fff,0 0 4px #fff}
+.when + .eyebrow{margin-top:14px}
 .where{margin:10px 0 0; font:italic 600 18px/1.55 var(--disp); color:#2c2236; text-shadow:0 0 10px #fff,0 0 18px #fff,0 0 4px #fff}
 body:not(.revealed) .hero .in > *{opacity:0}
 .revealed .hero .in > *{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
@@ -253,36 +254,17 @@ body:not(.revealed) .hero .in > *{opacity:0}
     <header class="hero">
       <img class="bg" src="images/hero-chapel.webp" alt="" width="1086" height="1448" fetchpriority="low" decoding="async">
       <div class="in">
-        <p class="eyebrow" data-k="eyebrow">誠摯邀請　婚禮</p>
         <h1 class="names">易晏<i>&amp;</i>巧宴</h1>
         <p class="when" data-k="date">二〇二七年五月二十二日</p>
-        <p class="where" data-k="venue">基立溪莊營地<br>山林禮拜堂</p>
+        <p class="eyebrow" data-k="eyebrow">誠摯邀請</p>
       </div>
     </header>
-
-    <section class="sec" id="join">
-      <div class="w">
-        <h2 class="i" data-k="joinT">誠摯邀請您<br>一同見證我們的婚禮</h2>
-        <p class="sub" data-k="joinP">我們滿心歡喜，期待與您共度這特別的一天。</p>
-        <img class="art castle" src="images/church.webp" alt="水彩繪製的山林禮拜堂" width="600" height="996" loading="lazy">
-        <p class="vtime" data-k="v1Time">13:30 進場</p>
-        <p class="small" data-k="v1">基立溪莊營地<br>山林禮拜堂</p>
-        <a class="chip" id="mapBtn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E5%B4%99%E6%95%99%E6%9C%83%E5%9F%BA%E7%AB%8B%E6%BA%AA%E8%8E%8A%E7%87%9F%E5%9C%B0%20%E5%B1%B1%E6%9E%97%E7%A6%AE%E6%8B%9C%E5%A0%82" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11C3 7.5 2.2 6.4 2.2 4.6a3.8 3.8 0 0 1 7.6 0C9.8 6.4 9 7.5 6 11z"/><circle cx="6" cy="4.6" r="1.3"/></svg><span data-k="map">在地圖中開啟</span></a>
-        <div class="vdiv" aria-hidden="true"><span>✦</span></div>
-        <img class="art castle venue2" src="images/hotel.webp" alt="水彩繪製的茹曦酒店" width="600" height="886" loading="lazy">
-        <p class="vtime" data-k="v2Time">18:30 晚宴</p>
-        <p class="small" data-k="v2">茹曦酒店</p>
-        <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8C%B9%E6%9B%A6%E9%85%92%E5%BA%97%20ILLUME%20TAIPEI" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11C3 7.5 2.2 6.4 2.2 4.6a3.8 3.8 0 0 1 7.6 0C9.8 6.4 9 7.5 6 11z"/><circle cx="6" cy="4.6" r="1.3"/></svg><span data-k="map">在地圖中開啟</span></a>
-      </div>
-    </section>
 
     <section class="sec alt" id="program">
       <div class="w">
         <img class="art cake" src="images/cake.webp" alt="" width="640" height="969" loading="lazy">
-        <h2 data-k="pgT">當日流程</h2>
-        <p class="sub" data-k="pgS">出發交通車詳見喜帖</p>
         <ol class="flow">
-          <li><time>13:30–14:00</time><span data-k="f1">進場</span></li>
+          <li><time>13:30–14:00</time><span data-k="f1">開放入場</span></li>
           <li><time>14:00–15:30</time><span data-k="f2">證婚儀式</span></li>
           <li><time>15:40–16:40</time><span data-k="f3">點心時間</span></li>
           <li><time>16:45</time><span data-k="f4">交通車發車</span></li>
@@ -290,6 +272,22 @@ body:not(.revealed) .hero .in > *{opacity:0}
           <li><time>18:30–20:30</time><span data-k="f6">晚宴</span></li>
           <li><time>21:00</time><span data-k="f7">交通車返家</span></li>
         </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="join">
+      <div class="w">
+        <h2 class="i" data-k="joinT">誠摯邀請您<br>一同見證我們的婚禮</h2>
+        <p class="sub" data-k="joinP">我們滿心歡喜，期待與您共度這特別的一天。</p>
+        <img class="art castle" src="images/church.webp" alt="水彩繪製的山林禮拜堂" width="600" height="996" loading="lazy">
+        <p class="vtime" data-k="v1Time">證婚</p>
+        <p class="small" data-k="v1">基立溪莊營地 山林禮拜堂</p>
+        <a class="chip" id="mapBtn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E5%B4%99%E6%95%99%E6%9C%83%E5%9F%BA%E7%AB%8B%E6%BA%AA%E8%8E%8A%E7%87%9F%E5%9C%B0%20%E5%B1%B1%E6%9E%97%E7%A6%AE%E6%8B%9C%E5%A0%82" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11C3 7.5 2.2 6.4 2.2 4.6a3.8 3.8 0 0 1 7.6 0C9.8 6.4 9 7.5 6 11z"/><circle cx="6" cy="4.6" r="1.3"/></svg><span data-k="map">在地圖中開啟</span></a>
+        <div class="vdiv" aria-hidden="true"><span>✦</span></div>
+        <img class="art castle venue2" src="images/hotel.webp" alt="水彩繪製的茹曦酒店" width="600" height="886" loading="lazy">
+        <p class="vtime" data-k="v2Time">晚宴</p>
+        <p class="small" data-k="v2">茹曦酒店</p>
+        <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8C%B9%E6%9B%A6%E9%85%92%E5%BA%97%20ILLUME%20TAIPEI" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11C3 7.5 2.2 6.4 2.2 4.6a3.8 3.8 0 0 1 7.6 0C9.8 6.4 9 7.5 6 11z"/><circle cx="6" cy="4.6" r="1.3"/></svg><span data-k="map">在地圖中開啟</span></a>
       </div>
     </section>
 
@@ -381,11 +379,10 @@ body:not(.revealed) .hero .in > *{opacity:0}
 
   /* language */
   var EN = {
-    tap: 'Tap the seal to open', tapme: 'Tap here', eyebrow: 'The Wedding Of', date: '22 May 2027',
-    venue: 'Jili Creek Lodge Camp<br>Shanlin Mountain Forest Chapel',
+    tap: 'Tap the seal to open', tapme: 'Tap here', eyebrow: 'You Are Invited', date: '22 May 2027',
     joinT: 'Join Us To Celebrate<br>Our Wedding', joinP: 'We are so excited to celebrate this special day with you.',
-    v1Time: '1:30 PM Arrival', v1: 'Jili Creek Lodge Camp<br>Shanlin Mountain Forest Chapel', v2Time: '6:30 PM Dinner Reception', v2: 'ILLUME TAIPEI', map: 'Open in Google Maps',
-        pgT: 'The Day', pgS: 'For shuttle departure details, please see the printed invitation.', f1: 'Arrival', f2: 'Wedding ceremony', f3: 'Refreshments', f4: 'Shuttle departs', f5: 'Seating', f6: 'Dinner reception', f7: 'Shuttle home',
+    v1Time: 'Wedding Ceremony', v1: 'Jili Creek Lodge Camp · Shanlin Mountain Forest Chapel', v2Time: 'Dinner Reception', v2: 'ILLUME TAIPEI', map: 'Open in Google Maps',
+        f1: 'Doors open', f2: 'Wedding ceremony', f3: 'Refreshments', f4: 'Shuttle departs', f5: 'Seating', f6: 'Dinner reception', f7: 'Shuttle home',
     rsS: 'We would love to celebrate this day with you.<br>Please tap the button below to RSVP.', rsBtn: "I'm coming", mT: 'Registration is not open yet', mP: 'We will update this page once it opens.<br>Thank you for waiting.', mOk: 'Got it'
   };
   var ZH = {}, lang = 'zh';
