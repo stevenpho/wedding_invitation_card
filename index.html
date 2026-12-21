@@ -114,6 +114,25 @@ img{display:block; max-width:100%; height:auto}
 .tapme svg{width:20px; height:20px; fill:#fff}
 @keyframes nudge{0%,100%{translate:0 0}50%{translate:0 -6px}}
 .intro:not(.ready) .tapme,.intro.opened .tapme{opacity:0; animation:none}
+.gojoin{position:fixed; z-index:45; left:50%; bottom:calc(env(safe-area-inset-bottom,0px) + 18px); translate:-50% 12px; min-height:46px; padding:0 24px; border:0; border-radius:999px; cursor:pointer;
+  display:inline-flex; align-items:center; gap:8px; font:500 16px/1 var(--serif); letter-spacing:.2em; text-indent:.2em; color:#fff;
+  background:linear-gradient(135deg,#a2607f,#8a4f6b 55%,#7a4360); box-shadow:0 8px 20px rgba(138,79,107,.35),0 2px 5px rgba(90,40,70,.25);
+  opacity:0; visibility:hidden; pointer-events:none; transition:opacity .5s ease,translate .5s ease,visibility .5s}
+.gojoin.show{opacity:1; visibility:visible; pointer-events:auto; translate:-50% 0}
+.gojoin{overflow:hidden; animation:rsvp-ring 2.4s ease-out infinite}
+.gojoin svg{width:16px; height:16px; fill:#fff; flex:none; animation:heartbeat 1.6s ease-in-out infinite}
+.gojoin::after{content:""; position:absolute; top:0; bottom:0; width:40%; left:-60%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent); transform:skewX(-18deg); animation:rsvp-shine 4.2s ease-in-out infinite; pointer-events:none}
+.gojoin span{display:inline-block; animation:gojoin-bob 1.6s ease-in-out infinite}
+@keyframes gojoin-bob{0%,100%{translate:0 0}50%{translate:0 3px}}
+.gojoin:focus-visible{outline:3px solid #c9a6b8; outline-offset:3px}
+.rsvp-btn.flash{animation:rsvp-flash .7s ease-out 3}
+@keyframes rsvp-flash{0%{box-shadow:0 12px 26px rgba(138,79,107,.32),0 0 0 0 rgba(160,90,125,.7)}100%{box-shadow:0 12px 26px rgba(138,79,107,.32),0 0 0 22px rgba(160,90,125,0)}}
+@media (prefers-reduced-motion:reduce){.gojoin,.gojoin span,.gojoin svg,.gojoin::after{transition:opacity .3s,visibility .3s; animation:none}.rsvp-btn.flash{animation:none; outline:3px solid #c9a6b8; outline-offset:4px}}
+.skip{position:fixed; z-index:70; top:calc(env(safe-area-inset-top,0px) + 12px); right:max(12px, calc(50vw - 240px + 12px)); min-height:44px; padding:0 18px; border:0; border-radius:22px; cursor:pointer;
+  font:500 15px/1 var(--serif); letter-spacing:.14em; color:#fff; background:rgba(47,79,123,.55); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); box-shadow:0 2px 10px rgba(30,50,90,.2);
+  opacity:0; visibility:hidden; pointer-events:none; transition:opacity .5s ease,visibility .5s}
+.skip.show{opacity:.9; visibility:visible; pointer-events:auto}
+.skip:focus-visible{outline:2px solid #fff; outline-offset:2px}
 .tap{position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom,0px) + 6svh); z-index:4; margin:0; text-align:center; pointer-events:none;
   font:600 15px/1 var(--disp); letter-spacing:.32em; text-indent:.32em; text-transform:uppercase; color:#fff; text-shadow:0 1px 3px rgba(30,50,90,.9),0 0 12px rgba(30,50,90,.8);
   animation:pulse 2.8s ease-in-out infinite; transition:opacity .5s}
@@ -241,6 +260,7 @@ body:not(.revealed) .hero .in > *{opacity:0}
     <p class="tapme" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11.2V4.5a1.5 1.5 0 0 1 3 0v5.3l.9-.1a1.5 1.5 0 0 1 1.6 1.1l.1.3.6-.1a1.5 1.5 0 0 1 1.7 1.2l.6-.1a1.5 1.5 0 0 1 1.7 1.5v3.9c0 2.7-2.2 4.9-4.9 4.9h-1.7a5 5 0 0 1-4-2l-3.2-4.3a1.4 1.4 0 0 1 2.1-1.9L9 15.6z"/></svg><span data-k="tapme">點這裡開啟</span></p>
     <p class="tap" data-k="tap">輕觸封蠟　開啟邀請函</p>
   </section>
+  <button type="button" class="skip" id="skip" aria-label="略過開信動畫">略過 <span aria-hidden="true">›</span></button>
 
   <canvas id="petals" aria-hidden="true"></canvas>
   <main id="page">
@@ -293,6 +313,7 @@ body:not(.revealed) .hero .in > *{opacity:0}
 
     <footer class="foot"><img class="sealmini" src="images/seal-yy.webp" alt="" width="650" height="438" loading="lazy"><div class="mono">易晏 &amp; 巧宴</div><p>2027.05.22</p></footer>
   </main>
+  <button type="button" class="gojoin" id="gojoin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 3 12.2 3 8.9 3 6.5 4.8 4.7 7.1 4.7c1.8 0 3.4 1 4.9 3 1.5-2 3.1-3 4.9-3C19.2 4.7 21 6.5 21 8.9c0 3.3-2.5 6.7-9 11.6z"/></svg>我要參加 <span aria-hidden="true">↓</span></button>
 
   <div class="modal" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpMT" aria-hidden="true">
     <div class="mbox">
@@ -355,19 +376,36 @@ body:not(.revealed) .hero .in > *{opacity:0}
     }
   });
 
+  /* floating "我要參加" button: scrolls to the RSVP section, hidden while that section is on screen */
+  var gojoin = document.getElementById('gojoin'), rsvpSec = document.getElementById('rsvp'), gojoinReady = false, rsvpVisible = false;
+  function gojoinSync() { gojoin.classList.toggle('show', gojoinReady && !rsvpVisible); }
+  function gojoinOn() { gojoinReady = true; gojoinSync(); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { rsvpVisible = es[0].isIntersecting; gojoinSync(); }, { threshold: 0.35 }).observe(rsvpSec);
+  gojoin.addEventListener('click', function () {
+    var btn = document.getElementById('rsvpBtn'), smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    btn.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+    setTimeout(function () { btn.classList.remove('flash'); void btn.offsetWidth; btn.classList.add('flash'); btn.focus({ preventScroll: true }); }, smooth ? 700 : 0);
+  });
+  document.getElementById('rsvpBtn').addEventListener('animationend', function (e) { if (e.animationName === 'rsvp-flash') this.classList.remove('flash'); });
+
   /* opening: the seal fades, the envelope parts upward and downward, the invitation is already underneath */
-  var opened = false;
+  var opened = false, revealed = false, skipBtn = document.getElementById('skip');
   function later(ms, fn) { setTimeout(fn, ms * K); }
+  function reveal() {
+    if (revealed) return; revealed = true; skipBtn.classList.remove('show');
+    window.scrollTo(0, 0);
+    body.classList.remove('locked'); body.classList.add('revealed'); intro.style.pointerEvents = 'none'; startPetals(); setTimeout(gojoinOn, 500);
+  }
   function open() {
     if (opened || !intro.classList.contains('ready')) return; opened = true;
     intro.classList.add('opened');
     statusEl.textContent = '封蠟已拆開';
-    later(reduce ? 3400 : 5000, function () {
-      window.scrollTo(0, 0);
-      body.classList.remove('locked'); body.classList.add('revealed'); intro.style.pointerEvents = 'none'; startPetals();
-    });
+    later(1000, function () { if (!revealed) skipBtn.classList.add('show'); });
+    later(reduce ? 3400 : 5000, reveal);
     later(reduce ? 4400 : 6200, function () { intro.style.display = 'none'; });
   }
+  /* skip button: end the opening animation immediately */
+  skipBtn.addEventListener('click', function () { reveal(); intro.style.display = 'none'; });
   intro.addEventListener('click', open);
   intro.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 
