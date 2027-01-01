@@ -58,6 +58,8 @@ img{display:block; max-width:100%; height:auto}
 .ld{position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom,0px) + 6svh); z-index:4; margin:0; text-align:center; pointer-events:none; transition:opacity .5s ease,visibility .5s}
 .ld span{display:block; font:600 13px/1 var(--disp); letter-spacing:.3em; text-indent:.3em; color:#46698f}
 .ld i{display:block; width:min(56%,220px); height:3px; margin:14px auto 0; border-radius:2px; background:rgba(70,105,143,.22); overflow:hidden}
+.ld .slowmsg{display:block; margin-top:14px; font:500 14px/1.5 var(--serif); font-style:normal; letter-spacing:.14em; color:#46698f; opacity:0; transition:opacity .6s ease}
+.intro.slow .ld .slowmsg{opacity:1}
 .ld b{display:block; height:100%; width:0; border-radius:2px; background:#46698f}
 .intro.ready .ld{opacity:0; visibility:hidden}
 .rig .lin{background:#becbeb}
@@ -256,7 +258,7 @@ body:not(.revealed) .hero .in > *{opacity:0}
       <div class="rig" id="rig"><div class="lin"></div><div class="ltr" aria-hidden="true"><i class="cov"></i><b style="top:270px;font-size:46px;letter-spacing:.34em;color:#8a7a68">THE WEDDING OF</b><b style="top:400px;font-size:150px;font-weight:500;font-family:var(--serif);letter-spacing:.06em;color:#4f6f96;line-height:1">易晏<i style="font-family:var(--disp);font-style:italic;font-weight:400;font-size:.8em;margin:0 .25em">&amp;</i>巧宴</b><b style="top:640px;font-size:60px;letter-spacing:.3em;font-family:var(--serif);color:#6a5a4a">誠摯邀請</b><b style="top:760px;font-size:50px;letter-spacing:.24em;color:#8a7a68">2027.05.22</b></div><div class="sh2"></div><div class="base"></div><svg class="ve" viewBox="0 0 1438 2576" aria-hidden="true"><path d="M0 514L477 1113L715 1375L945 1100L1438 611" fill="none" stroke="#3c5588" stroke-opacity=".28" stroke-width="4"/><path d="M0 511L477 1110L715 1372L945 1097L1438 608" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3.5" stroke-linejoin="miter"/></svg><div class="fl"></div><div class="sl"><i></i></div></div>
     </div>
     <div class="hint" aria-hidden="true"><i></i></div>
-    <div class="ld" id="ld" aria-hidden="true"><span id="ldt">載入中 0%</span><i><b id="ldb"></b></i></div>
+    <div class="ld" id="ld" aria-hidden="true"><span id="ldt">載入中 0%</span><i><b id="ldb"></b></i><em class="slowmsg">網路較慢，請稍候…</em></div>
     <p class="tapme" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11.2V4.5a1.5 1.5 0 0 1 3 0v5.3l.9-.1a1.5 1.5 0 0 1 1.6 1.1l.1.3.6-.1a1.5 1.5 0 0 1 1.7 1.2l.6-.1a1.5 1.5 0 0 1 1.7 1.5v3.9c0 2.7-2.2 4.9-4.9 4.9h-1.7a5 5 0 0 1-4-2l-3.2-4.3a1.4 1.4 0 0 1 2.1-1.9L9 15.6z"/></svg><span data-k="tapme">點這裡開啟</span></p>
     <p class="tap" data-k="tap">輕觸封蠟　開啟邀請函</p>
   </section>
@@ -344,11 +346,12 @@ body:not(.revealed) .hero .in > *{opacity:0}
   /* reveal the envelope only after its images have loaded (or after 4s), otherwise the CSS-only card shows first */
   (function () {
     var need = ['images/env2_pocket.webp', 'images/env2_flap.webp', 'images/wax-seal-yy.webp', 'images/liner.webp'],
-        size = { 'images/env2_pocket.webp': 385, 'images/env2_flap.webp': 385, 'images/wax-seal-yy.webp': 91, 'images/liner.webp': 15 },
-        total = 876 + 50, got = 0, left = need.length + 1, shown = false, shownPct = 0,
+        size = { 'images/env2_pocket.webp': 170, 'images/env2_flap.webp': 170, 'images/wax-seal-yy.webp': 91, 'images/liner.webp': 15 },
+        total = 446 + 50, got = 0, left = need.length + 1, shown = false, shownPct = 0,
         ldt = document.getElementById('ldt'), ldb = document.getElementById('ldb');
     function paint(p) { ldt.textContent = '載入中 ' + p + '%'; ldb.style.width = p + '%'; }
-    function show() { if (shown) return; shown = true; paint(100); setTimeout(function () { intro.classList.add('ready'); idle(); }, 250); setTimeout(warm, 1500); }
+    var skipEl = document.getElementById('skip');
+    function show() { if (shown) return; shown = true; paint(100); intro.classList.remove('slow'); skipEl.classList.remove('show'); setTimeout(function () { intro.classList.add('ready'); idle(); }, 250); setTimeout(warm, 1500); }
     /* if nobody taps within a few seconds, show the "tap here" bubble */
     function idle() { setTimeout(function () { if (!intro.classList.contains('opened')) intro.classList.add('idle'); }, 3500); }
     function warm() { ['images/hotel.webp', 'images/church.webp', 'images/cake.webp', 'images/seal-yy.webp'].forEach(function (src) { new Image().src = src; }); }
@@ -361,7 +364,9 @@ body:not(.revealed) .hero .in > *{opacity:0}
     function fontDone() { got += 50; if (--left === 0) show(); }
     if (document.fonts && document.fonts.load) document.fonts.load('40px HanWangYanKai', '易晏').then(fontDone, fontDone); else fontDone();
     need.forEach(function (src) { var im = new Image(); im.onload = im.onerror = function () { got += size[src]; if (--left === 0) show(); }; im.src = src; });
-    setTimeout(function () { if (!shown) { shown = true; paint(100); intro.classList.add('ready'); idle(); setTimeout(warm, 1500); } }, 4000);
+    /* slow network: after 4s say so and offer the skip button; after 12s show the envelope anyway */
+    setTimeout(function () { if (!shown) { intro.classList.add('slow'); skipEl.classList.add('show'); } }, 4000);
+    setTimeout(function () { if (!shown) { shown = true; paint(100); intro.classList.remove('slow'); skipEl.classList.remove('show'); intro.classList.add('ready'); idle(); setTimeout(warm, 1500); } }, 12000);
   })();
 
   /* sparkles */
@@ -405,7 +410,7 @@ body:not(.revealed) .hero .in > *{opacity:0}
     later(reduce ? 4400 : 6200, function () { intro.style.display = 'none'; });
   }
   /* skip button: end the opening animation immediately */
-  skipBtn.addEventListener('click', function () { reveal(); intro.style.display = 'none'; });
+  skipBtn.addEventListener('click', function () { opened = true; reveal(); intro.style.display = 'none'; });
   intro.addEventListener('click', open);
   intro.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 
